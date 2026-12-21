@@ -23,8 +23,8 @@
     :root {
       --bg-base: #020817;
       --surface-glass: rgba(4, 15, 32, 0.56);
-      --surface-glass-strong: rgba(5, 16, 34, 0.88);
-      --border-subtle: rgba(125, 211, 252, 0.2);
+      --surface-glass-strong: rgba(5, 16, 34, 0.9);
+      --border-subtle: rgba(125, 211, 252, 0.22);
       --border-faint: rgba(255, 255, 255, 0.08);
 
       --text-primary: #f8fafc;
@@ -33,7 +33,7 @@
 
       --accent-teal: #2dd4bf;
       --accent-teal-hover: #5eead4;
-      --accent-teal-glow: rgba(45, 212, 191, 0.32);
+      --accent-teal-glow: rgba(45, 212, 191, 0.34);
       --accent-text-dark: #02131d;
 
       --accent-cyan: #38bdf8;
@@ -63,71 +63,48 @@
       position: relative;
       display: flex;
       flex-direction: column;
-      align-items: center;
       justify-content: space-between;
       min-height: 100svh;
-      padding: clamp(1.25rem, 4vw, 2.5rem) 1.25rem;
+      padding: clamp(1.1rem, 3.2vw, 2.2rem) clamp(1.1rem, 4vw, 3rem);
       background:
-        linear-gradient(180deg, rgba(2, 8, 23, 0.5) 0%, rgba(2, 8, 23, 0.72) 100%),
+        linear-gradient(180deg, rgba(2, 8, 23, 0.42) 0%, rgba(2, 8, 23, 0.68) 100%),
         url('aurora.png') center / cover no-repeat fixed;
     }
 
-    /* Subtle dark vignette for crisp text readability over aurora.png */
     .aurora-vignette {
       position: fixed;
       inset: 0;
       z-index: -1;
       pointer-events: none;
-      background: radial-gradient(ellipse at 50% 42%, transparent 25%, rgba(2, 8, 23, 0.65) 100%);
+      background: radial-gradient(ellipse at 55% 45%, transparent 28%, rgba(2, 8, 23, 0.62) 100%);
     }
 
     /* --------------------------------------------------
-       Layout & Header
+       Top Bar & Creator Pill
        -------------------------------------------------- */
-    .app-shell {
+    .top-bar {
       width: 100%;
-      max-width: 720px;
+      max-width: 1240px;
+      margin: 0 auto;
       display: flex;
-      flex-direction: column;
+      justify-content: flex-end;
       align-items: center;
-      flex: 1;
-    }
-
-    .header {
-      text-align: center;
-      margin-bottom: clamp(1.75rem, 5vw, 3rem);
-      transition: opacity 0.35s ease, transform 0.35s ease;
-    }
-
-    .logo {
-      font-family: var(--font-serif);
-      font-size: clamp(2.1rem, 5.8vw, 2.9rem);
-      font-weight: 500;
-      letter-spacing: -0.01em;
-      color: var(--text-primary);
-      line-height: 1.05;
-      text-shadow: 0 2px 24px rgba(2, 8, 23, 0.55);
-    }
-
-    .logo span {
-      font-style: italic;
-      color: var(--accent-teal);
+      z-index: 5;
     }
 
     .creator-pill {
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      margin-top: 0.75rem;
-      padding: 0.4rem 1rem;
+      padding: 0.48rem 1.15rem;
       border-radius: 999px;
       background: var(--surface-glass);
       border: 1px solid var(--border-subtle);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      font-size: 0.76rem;
+      font-size: 0.82rem;
       font-weight: 500;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.02em;
       color: var(--text-secondary);
       text-decoration: none;
       transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
@@ -145,19 +122,66 @@
     }
 
     /* --------------------------------------------------
-       View States
+       Main Shell & Split Layout (View 1)
        -------------------------------------------------- */
+    .app-shell {
+      width: 100%;
+      max-width: 1240px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+      justify-content: center;
+      padding: clamp(1rem, 2.5vw, 2rem) 0;
+    }
+
     .view {
       width: 100%;
       display: none;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
       animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .view.active {
       display: flex;
+    }
+
+    .ready-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(240px, 0.85fr) minmax(320px, 1.35fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: center;
+    }
+
+    .brand-column {
+      text-align: left;
+      padding-left: clamp(0rem, 2vw, 1.5rem);
+    }
+
+    .logo {
+      font-family: var(--font-serif);
+      font-size: clamp(3.4rem, 7.2vw, 6.1rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 0.98;
+      text-shadow: 0 4px 28px rgba(2, 8, 23, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 0.12em;
+    }
+
+    .logo .amp {
+      font-style: italic;
+      color: var(--accent-teal);
+    }
+
+    .stage-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
     }
 
     @keyframes fadeUp {
@@ -166,7 +190,7 @@
     }
 
     /* --------------------------------------------------
-       View 1: Home / Ready
+       Controls & Prompt Card
        -------------------------------------------------- */
     .mode-toggle {
       display: inline-flex;
@@ -177,7 +201,7 @@
       border: 1px solid var(--border-subtle);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      margin-bottom: 1.15rem;
+      margin-bottom: 1rem;
     }
 
     .mode-btn {
@@ -186,9 +210,9 @@
       background: transparent;
       color: var(--text-secondary);
       font-family: var(--font-sans);
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 500;
-      padding: 0.58rem 1.2rem;
+      padding: 0.58rem 1.25rem;
       border-radius: 999px;
       cursor: pointer;
       transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
@@ -203,12 +227,25 @@
     }
 
     .instruction-text {
-      max-width: 440px;
+      max-width: 500px;
       font-size: 0.92rem;
-      line-height: 1.55;
+      line-height: 1.5;
       color: var(--text-secondary);
-      margin-bottom: clamp(2.25rem, 6vw, 3.5rem);
-      text-shadow: 0 1px 12px rgba(2, 8, 23, 0.7);
+      margin-bottom: 1.35rem;
+      text-shadow: 0 2px 14px rgba(2, 8, 23, 0.85);
+    }
+
+    .prompt-card {
+      width: 100%;
+      max-width: 660px;
+      padding: clamp(1.75rem, 4vw, 2.75rem) clamp(1.25rem, 3.5vw, 2.25rem);
+      border-radius: 28px;
+      background: rgba(4, 15, 32, 0.44);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 22px 60px rgba(2, 8, 23, 0.48);
+      margin-bottom: 1.5rem;
     }
 
     .micro-label {
@@ -217,7 +254,7 @@
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--accent-teal);
-      margin-bottom: 1rem;
+      margin-bottom: 0.85rem;
     }
 
     .micro-label.cyan {
@@ -225,23 +262,21 @@
     }
 
     .prompt-stage {
-      min-height: 165px;
+      min-height: 120px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      margin-bottom: clamp(2rem, 5vw, 3rem);
-      padding: 0 0.5rem;
     }
 
     .headline {
       font-family: var(--font-serif);
-      font-size: clamp(2.15rem, 6.8vw, 3.6rem);
+      font-size: clamp(2rem, 4.4vw, 3.25rem);
       font-weight: 500;
-      line-height: 1.1;
+      line-height: 1.12;
       letter-spacing: -0.015em;
       color: var(--text-primary);
-      max-width: 660px;
+      max-width: 600px;
       text-shadow: 0 2px 24px rgba(2, 8, 23, 0.65);
       transition: opacity 0.15s ease, filter 0.15s ease;
     }
@@ -252,17 +287,16 @@
     }
 
     .publication-meta {
-      margin-top: 0.95rem;
+      margin-top: 0.85rem;
       font-size: 0.88rem;
       color: var(--text-secondary);
       letter-spacing: 0.02em;
-      text-shadow: 0 1px 10px rgba(2, 8, 23, 0.7);
     }
 
     .publication-meta em {
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: 1.05rem;
+      font-size: 1.06rem;
       color: var(--text-primary);
     }
 
@@ -270,8 +304,8 @@
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      margin-top: 1.25rem;
-      padding: 0.58rem 1.25rem;
+      margin-top: 1.15rem;
+      padding: 0.56rem 1.25rem;
       border-radius: 999px;
       border: 1px solid rgba(45, 212, 191, 0.45);
       background: rgba(45, 212, 191, 0.12);
@@ -321,7 +355,7 @@
       font-family: var(--font-sans);
       font-size: 0.92rem;
       font-weight: 600;
-      padding: 0.88rem 1.85rem;
+      padding: 0.86rem 1.85rem;
       cursor: pointer;
       box-shadow: 0 8px 28px var(--accent-teal-glow);
       transition: transform 0.18s ease, background 0.2s ease, box-shadow 0.2s ease;
@@ -346,7 +380,7 @@
       font-family: var(--font-sans);
       font-size: 0.9rem;
       font-weight: 500;
-      padding: 0.88rem 1.6rem;
+      padding: 0.86rem 1.6rem;
       cursor: pointer;
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
@@ -391,6 +425,14 @@
     /* --------------------------------------------------
        Views 2, 3, 4: Timer Rings
        -------------------------------------------------- */
+    .timer-view {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
     .timer-topic {
       font-size: 0.74rem;
       font-weight: 600;
@@ -475,19 +517,21 @@
        Footer
        -------------------------------------------------- */
     .footer {
-      margin-top: 2.5rem;
-      font-size: 0.78rem;
-      color: var(--text-muted);
+      width: 100%;
+      max-width: 1240px;
+      margin: 1.5rem auto 0;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
       text-align: center;
       letter-spacing: 0.02em;
-      text-shadow: 0 1px 10px rgba(2, 8, 23, 0.8);
+      text-shadow: 0 2px 12px rgba(2, 8, 23, 0.9);
     }
 
     .sync-status {
       display: inline-block;
-      margin-top: 0.35rem;
+      margin-top: 0.3rem;
       font-size: 0.72rem;
-      color: var(--text-secondary);
+      color: var(--text-muted);
     }
 
     /* --------------------------------------------------
@@ -673,11 +717,36 @@
       text-align: center;
     }
 
+    @media (max-width: 900px) {
+      .ready-grid {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+      }
+
+      .brand-column {
+        text-align: center;
+        padding-left: 0;
+      }
+
+      .logo {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.28em;
+        font-size: clamp(2.4rem, 10vw, 3.6rem);
+      }
+    }
+
     @media (max-width: 480px) {
+      .top-bar {
+        justify-content: center;
+      }
+
       .action-row .btn-primary,
       .action-row .btn-glass:not(.btn-icon) {
         flex: 1 1 auto;
       }
+
       .csv-input-row {
         flex-direction: column;
       }
@@ -687,66 +756,79 @@
 <body>
   <div class="aurora-vignette" aria-hidden="true"></div>
 
+  <!-- Top-Right Creator Badge -->
+  <div class="top-bar">
+    <a
+      href="https://www.instagram.com/anujaaa.bansal/"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="creator-pill"
+    >
+      created by <span>@anujaaa.bansal</span>
+    </a>
+  </div>
+
   <main class="app-shell">
-    <!-- Header -->
-    <header class="header">
-      <h1 class="logo">Stack <span>&amp;</span> Speak</h1>
-      <a
-        href="https://www.instagram.com/anujaaa.bansal/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="creator-pill"
-      >
-        made by <span>@anujaaa.bansal</span>
-      </a>
-    </header>
-
-    <!-- VIEW 1: HOME / READY -->
+    <!-- VIEW 1: HOME / READY (Split Layout) -->
     <section id="view-ready" class="view active" aria-label="Prompt Spinner">
-      <div class="mode-toggle" role="tablist" aria-label="Prompt Mode">
-        <button id="mode-cuff" class="mode-btn" role="tab" aria-selected="false">
-          Off the cuff
-        </button>
-        <button id="mode-substack" class="mode-btn active" role="tab" aria-selected="true">
-          Substack Essay
-        </button>
-      </div>
+      <div class="ready-grid">
+        <header class="brand-column">
+          <h1 class="logo">
+            <span>Stack</span>
+            <span class="amp">&amp;</span>
+            <span>Speak</span>
+          </h1>
+        </header>
 
-      <p id="mode-instruction" class="instruction-text">
-        Spin a free Substack essay, read it deeply, then start the speech timer whenever you're ready.
-      </p>
+        <div class="stage-column">
+          <div class="mode-toggle" role="tablist" aria-label="Prompt Mode">
+            <button id="mode-cuff" class="mode-btn" role="tab" aria-selected="false">
+              Off the cuff
+            </button>
+            <button id="mode-substack" class="mode-btn active" role="tab" aria-selected="true">
+              Substack Essay
+            </button>
+          </div>
 
-      <div class="micro-label">READY</div>
+          <p id="mode-instruction" class="instruction-text">
+            Spin a free Substack essay, read it deeply, then start the speech timer whenever you're ready.
+          </p>
 
-      <div class="prompt-stage">
-        <h2 id="prompt-headline" class="headline">India has an ideology problem</h2>
-        <div id="prompt-publication" class="publication-meta">from <em>thelawfulman</em></div>
-        <a
-          id="open-article-btn"
-          class="article-link-btn"
-          href="https://thelawfulman.substack.com/p/india-has-an-ideology-problem"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Open Article &#8599;
-        </a>
-      </div>
+          <div class="prompt-card">
+            <div class="micro-label">READY</div>
 
-      <div class="action-row">
-        <button id="btn-spin" class="btn-primary">Spin</button>
-        <button id="btn-start-research" class="btn-glass">Start 10 min research</button>
-        <button id="btn-start-speech-direct" class="btn-glass" style="display: none;">Start 2 min speech</button>
-        <button id="btn-open-settings" class="btn-glass btn-icon" aria-label="Open Settings" title="Settings">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="3"></circle>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-          </svg>
-        </button>
+            <div class="prompt-stage">
+              <h2 id="prompt-headline" class="headline">India has an ideology problem</h2>
+              <div id="prompt-publication" class="publication-meta">from <em>thelawfulman</em></div>
+              <a
+                id="open-article-btn"
+                class="article-link-btn"
+                href="https://thelawfulman.substack.com/p/india-has-an-ideology-problem"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open Article &#8599;
+              </a>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button id="btn-spin" class="btn-primary">Spin</button>
+            <button id="btn-start-research" class="btn-glass">Start 10 min research</button>
+            <button id="btn-start-speech-direct" class="btn-glass" style="display: none;">Start 2 min speech</button>
+            <button id="btn-open-settings" class="btn-glass btn-icon" aria-label="Open Settings" title="Settings">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- VIEW 2: RESEARCHING -->
-    <section id="view-research" class="view" aria-label="Research Timer">
+    <section id="view-research" class="view timer-view" aria-label="Research Timer">
       <div id="research-topic" class="timer-topic"></div>
       <div class="micro-label cyan">RESEARCHING</div>
 
@@ -777,7 +859,7 @@
     </section>
 
     <!-- VIEW 3: RESEARCH DONE TRANSITION -->
-    <section id="view-transition" class="view" aria-label="Ready to Speak">
+    <section id="view-transition" class="view timer-view" aria-label="Ready to Speak">
       <div id="transition-topic" class="timer-topic"></div>
 
       <div class="ring-wrapper">
@@ -798,7 +880,7 @@
     </section>
 
     <!-- VIEW 4: SPEAKING -->
-    <section id="view-speak" class="view" aria-label="Speaking Timer">
+    <section id="view-speak" class="view timer-view" aria-label="Speaking Timer">
       <div id="speak-topic" class="timer-topic"></div>
       <div id="speak-label" class="micro-label">SPEAKING</div>
 
