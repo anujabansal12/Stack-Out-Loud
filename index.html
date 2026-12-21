@@ -1103,7 +1103,6 @@
     const btnPauseResume = document.getElementById("btn-pause-resume");
     const btnSpinNext = document.getElementById("btn-spin-next");
 
-    const syncStatus = document.getElementById("sync-status");
 
     const settingsModal = document.getElementById("settings-modal");
     const speechSlider = document.getElementById("speech-slider");
@@ -1254,11 +1253,8 @@
       const url = (customUrl || settings.csvUrl || GOOGLE_SHEET_CSV_URL || "").trim();
       if (!url) {
         substackEssays = [...DEFAULT_SUBSTACK_ESSAYS];
-        syncStatus.textContent = `${substackEssays.length} essays loaded`;
-        return;
       }
 
-      syncStatus.textContent = "Syncing essays from Google Sheet...";
       try {
         const res = await fetch(url, { cache: "no-store" });
         if (!res.ok) throw new Error("Network response was not ok");
@@ -1287,13 +1283,11 @@
           substackEssays = parsed;
           currentIndex = 0;
           renderReadyView();
-          syncStatus.textContent = `Synced ${parsed.length} essays from Google Sheet`;
         } else {
           throw new Error("No valid rows found");
         }
       } catch (err) {
         substackEssays = [...DEFAULT_SUBSTACK_ESSAYS];
-        syncStatus.textContent = `Using ${substackEssays.length} built-in essays (sheet sync failed)`;
       }
     }
 
