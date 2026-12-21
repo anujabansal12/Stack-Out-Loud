@@ -1197,6 +1197,43 @@
         });
       } catch (err) {}
     }
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (settings.muted) return null;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      if (!audioCtx) {
+        audioCtx = new AudioCtx();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playTick(isFinal = false) {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(isFinal ? 520 : 880, now);
+        osc.frequency.exponentialRampToValueAtTime(isFinal ? 260 : 320, now + 0.045);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(isFinal ? 0.09 : 0.045, now + 0.004);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.055);
+      } catch (err) {}
+    }
 
     function loadSettings() {
       try {
@@ -1409,11 +1446,13 @@
           }
           lastShown = candidate;
           promptHeadline.textContent = list[candidate].title;
+          playTick(false);
           step++;
           setTimeout(tick, delays[step - 1]);
         } else {
           currentIndex = nextIndex;
           renderReadyView();
+          playTick(true);
 
           promptHeadline.classList.remove("shuffling");
           promptHeadline.style.opacity = "0";
