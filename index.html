@@ -65,7 +65,7 @@
       flex-direction: column;
       justify-content: space-between;
       min-height: 100svh;
-      padding: clamp(1.1rem, 3.2vw, 2.2rem) clamp(1.1rem, 4vw, 3rem);
+      padding: clamp(0.85rem, 2.2vw, 1.5rem) clamp(1rem, 3.5vw, 2.5rem);
       background:
         linear-gradient(180deg, rgba(2, 8, 23, 0.42) 0%, rgba(2, 8, 23, 0.68) 100%),
         url('aurora.png') center / cover no-repeat fixed;
@@ -129,7 +129,7 @@
       align-items: center;
       flex: 1;
       justify-content: center;
-      padding: clamp(1rem, 2.5vw, 2rem) 0;
+      padding: 0.5rem 0;
     }
 
     .view {
@@ -232,8 +232,8 @@
     .prompt-card {
       width: 100%;
       max-width: 680px;
-      padding: 0.5rem 0.75rem;
-      margin-bottom: 1.25rem;
+      padding: 0.25rem 0.75rem;
+      margin-bottom: 0.9rem;
       background: transparent;
       border: none;
       box-shadow: none;
@@ -254,7 +254,8 @@
     }
 
     .prompt-stage {
-      min-height: 295px;
+      min-height: auto;
+      padding: 0.5rem 0;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -509,7 +510,7 @@
     .footer {
       width: 100%;
       max-width: 1240px;
-      margin: 1.5rem auto 0;
+      margin: 0.75rem auto 0;
       font-size: 0.8rem;
       color: var(--text-secondary);
       text-align: center;
@@ -894,9 +895,8 @@
     </section>
   </main>
 
-  <footer class="footer">
+<footer class="footer">
     <div>Read freely. Think clearly. Speak unscripted.</div>
-    <div id="sync-status" class="sync-status">3 essays loaded</div>
   </footer>
 
   <!-- Settings Modal -->
