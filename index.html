@@ -253,7 +253,7 @@
       color: var(--accent-cyan);
     }
 
-   .prompt-stage {
+    .prompt-stage {
       min-height: 295px;
       display: flex;
       flex-direction: column;
@@ -262,7 +262,7 @@
       overflow: visible;
     }
 
-   .headline {
+    .headline {
       font-family: var(--font-serif);
       font-size: clamp(1.75rem, 3.3vw, 2.65rem);
       font-weight: 500;
@@ -731,7 +731,7 @@
       }
 
       .prompt-stage {
-        height: 235px;
+        min-height: 250px;
       }
 
       .action-row .btn-primary,
@@ -775,7 +775,7 @@
         <div class="stage-column">
           <div class="mode-toggle" role="tablist" aria-label="Prompt Mode">
             <button id="mode-cuff" class="mode-btn" role="tab" aria-selected="false">
-              Inpromptu
+              Impromptu
             </button>
             <button id="mode-substack" class="mode-btn active" role="tab" aria-selected="true">
               Substack Essay
@@ -986,56 +986,56 @@
     ];
 
     const IMPROMPTU_PROMPTS = [
-  { title: "Why do we sometimes romanticise our past?" },
-  { title: "Is being busy the same as being productive?" },
-  { title: "Why do people find silence uncomfortable?" },
-  { title: "Is having too many choices actually a problem?" },
-  { title: "Why do we compare our lives with people we barely know?" },
-  { title: "Do we really need to have everything figured out in our twenties?" },
-  { title: "Why do some conversations stay with us for years?" },
-  { title: "Is being alone different from feeling lonely?" },
-  { title: "Why do we procrastinate even when something matters to us?" },
-  { title: "Are we becoming less patient as a society?" },
-  { title: "Is social media making us more connected or more isolated?" },
-  { title: "Should everyone have a hobby that doesn't make them money?" },
-  { title: "Is formal education overrated?" },
-  { title: "Does money actually buy happiness?" },
-  { title: "Is being ambitious sometimes a disadvantage?" },
-  { title: "Are we too obsessed with finding our passion?" },
-  { title: "Is it better to be respected or liked?" },
-  { title: "Should parents have a say in their children's career choices?" },
-  { title: "Is failure really necessary for personal growth?" },
-  { title: "Can too much self-awareness become harmful?" },
-  { title: "Something I wish I had understood five years ago." },
-  { title: "A decision that changed the way I see things." },
-  { title: "Why I sometimes enjoy doing things alone." },
-  { title: "Something I used to believe but no longer do." },
-  { title: "What does independence actually mean to me?" },
-  { title: "What makes someone interesting to talk to?" },
-  { title: "Why I think people should try things they're not naturally good at." },
-  { title: "What I have learned from being a student." },
-  { title: "Why starting something is often harder than continuing it." },
-  { title: "What kind of person do I want to become?" },
-  { title: "What if nobody could use social media for a month?" },
-  { title: "If I could spend one year learning absolutely anything, what would I choose?" },
-  { title: "What if money wasn't a consideration while choosing a career?" },
-  { title: "If I could have dinner with my 18-year-old self, what would I say?" },
-  { title: "What if everyone had to defend their opinions in public?" },
-  { title: "If I could live in another country for a year, what would I look forward to?" },
-  { title: "What if we could only communicate through voice messages?" },
-  { title: "If I had to teach one life skill to every school student, what would it be?" },
-  { title: "What would happen if people stopped caring about other people's opinions?" },
-  { title: "If I had to start my life from scratch in a completely unfamiliar city, what would I do?" },
-  { title: "Why do we buy books that we never read?" },
-  { title: "Is reading fiction as valuable as reading non-fiction?" },
-  { title: "Why do some words express emotions better than others?" },
-  { title: "Does learning a new language change the way we think?" },
-  { title: "Why do we sometimes understand something but struggle to explain it?" },
-  { title: "Is speaking confidently more important than speaking correctly?" },
-  { title: "Why do people abandon hobbies after a few weeks?" },
-  { title: "Is learning something new more enjoyable when nobody is evaluating us?" },
-  { title: "Can a book be valuable even if we disagree with its author?" },
-  { title: "Why is curiosity important in adulthood?" }
+      { title: "Why do we sometimes romanticise our past?" },
+      { title: "Is being busy the same as being productive?" },
+      { title: "Why do people find silence uncomfortable?" },
+      { title: "Is having too many choices actually a problem?" },
+      { title: "Why do we compare our lives with people we barely know?" },
+      { title: "Do we really need to have everything figured out in our twenties?" },
+      { title: "Why do some conversations stay with us for years?" },
+      { title: "Is being alone different from feeling lonely?" },
+      { title: "Why do we procrastinate even when something matters to us?" },
+      { title: "Are we becoming less patient as a society?" },
+      { title: "Is social media making us more connected or more isolated?" },
+      { title: "Should everyone have a hobby that doesn't make them money?" },
+      { title: "Is formal education overrated?" },
+      { title: "Does money actually buy happiness?" },
+      { title: "Is being ambitious sometimes a disadvantage?" },
+      { title: "Are we too obsessed with finding our passion?" },
+      { title: "Is it better to be respected or liked?" },
+      { title: "Should parents have a say in their children's career choices?" },
+      { title: "Is failure really necessary for personal growth?" },
+      { title: "Can too much self-awareness become harmful?" },
+      { title: "Something I wish I had understood five years ago." },
+      { title: "A decision that changed the way I see things." },
+      { title: "Why I sometimes enjoy doing things alone." },
+      { title: "Something I used to believe but no longer do." },
+      { title: "What does independence actually mean to me?" },
+      { title: "What makes someone interesting to talk to?" },
+      { title: "Why I think people should try things they're not naturally good at." },
+      { title: "What I have learned from being a student." },
+      { title: "Why starting something is often harder than continuing it." },
+      { title: "What kind of person do I want to become?" },
+      { title: "What if nobody could use social media for a month?" },
+      { title: "If I could spend one year learning absolutely anything, what would I choose?" },
+      { title: "What if money wasn't a consideration while choosing a career?" },
+      { title: "If I could have dinner with my 18-year-old self, what would I say?" },
+      { title: "What if everyone had to defend their opinions in public?" },
+      { title: "If I could live in another country for a year, what would I look forward to?" },
+      { title: "What if we could only communicate through voice messages?" },
+      { title: "If I had to teach one life skill to every school student, what would it be?" },
+      { title: "What would happen if people stopped caring about other people's opinions?" },
+      { title: "If I had to start my life from scratch in a completely unfamiliar city, what would I do?" },
+      { title: "Why do we buy books that we never read?" },
+      { title: "Is reading fiction as valuable as reading non-fiction?" },
+      { title: "Why do some words express emotions better than others?" },
+      { title: "Does learning a new language change the way we think?" },
+      { title: "Why do we sometimes understand something but struggle to explain it?" },
+      { title: "Is speaking confidently more important than speaking correctly?" },
+      { title: "Why do people abandon hobbies after a few weeks?" },
+      { title: "Is learning something new more enjoyable when nobody is evaluating us?" },
+      { title: "Can a book be valuable even if we disagree with its author?" },
+      { title: "Why is curiosity important in adulthood?" }
     ];
 
     const STORAGE_KEY = "stack_and_speak_settings_v1";
@@ -1120,7 +1120,7 @@
     }
 
     function getActiveList() {
-      return currentMode === "substack" ? substackEssays : OFF_THE_CUFF_PROMPTS;
+      return currentMode === "substack" ? substackEssays : IMPROMPTU_PROMPTS;
     }
 
     function getCurrentItem() {
