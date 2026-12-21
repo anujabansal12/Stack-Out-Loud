@@ -972,24 +972,6 @@
         <span>Mute sound effects</span>
       </label>
 
-      <div class="csv-box">
-        <span class="setting-label">Live Google Sheet CSV URL</span>
-        <div class="csv-input-row">
-          <input
-            id="csv-url-input"
-            class="csv-input"
-            type="url"
-            placeholder="https://docs.google.com/.../pub?output=csv"
-          />
-          <button id="btn-save-csv" class="btn-glass" style="padding: 0.65rem 1rem; font-size: 0.8rem;">
-            Save &amp; Sync
-          </button>
-        </div>
-        <p class="csv-note">
-          Paste your published CSV link (columns: title, publication, url) to update articles anytime without editing code.
-        </p>
-      </div>
-
       <div class="modal-footer">
         <div class="modal-saved-hint">Saved for next time.</div>
         <button id="btn-close-settings" class="btn-primary" style="width: 100%;">Done</button>
@@ -1137,8 +1119,6 @@
     const researchSliderVal = document.getElementById("research-slider-val");
     const toggleStopwatch = document.getElementById("toggle-stopwatch");
     const toggleMute = document.getElementById("toggle-mute");
-    const csvUrlInput = document.getElementById("csv-url-input");
-    const btnSaveCsv = document.getElementById("btn-save-csv");
     const btnCloseSettings = document.getElementById("btn-close-settings");
 
     researchRing.style.strokeDasharray = RING_CIRCUMFERENCE;
@@ -1249,7 +1229,6 @@
       researchSlider.value = settings.researchMinutes;
       toggleStopwatch.checked = Boolean(settings.stopwatchMode);
       toggleMute.checked = Boolean(settings.muted);
-      csvUrlInput.value = settings.csvUrl || "";
       updateSettingLabels();
     }
 
@@ -1653,12 +1632,6 @@
     toggleMute.addEventListener("change", (e) => {
       settings.muted = e.target.checked;
       saveSettings();
-    });
-
-    btnSaveCsv.addEventListener("click", () => {
-      settings.csvUrl = csvUrlInput.value.trim();
-      saveSettings();
-      loadGoogleSheetEssays(settings.csvUrl);
     });
 
     loadSettings();
