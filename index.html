@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Stack &amp; Speak — Curated Substack Prompts</title>
+
+  <!-- Mobile Web App Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Stack & Speak" />
+  <meta name="theme-color" content="#04070d" />
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg-base: #04070d;
+      --surface-glass: rgba(14, 20, 32, 0.56);
+      --surface-glass-strong: rgba(10, 15, 25, 0.82);
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --border-faint: rgba(255, 255, 255, 0.08);
+      --text-primary: #f5f2eb;
+      --text-secondary: rgba(245, 242, 235, 0.68);
+      --text-muted: rgba(245, 242, 235, 0.45);
+      --accent-gold: #e5a973;
+      --accent-gold-hover: #edb887;
+      --accent-gold-glow: rgba(229, 169, 115, 0.28);
+      --accent-cyan: #7dd3fc;
+      --accent-cyan-glow: rgba(125, 211, 252, 0.22);
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 100svh;
+      padding: clamp(1.25rem, 4vw, 2.5rem) 1.25rem;
+    }
+
+    /* --------------------------------------------------
+       Animated Northern Lights (Aurora Borealis) Background
+       -------------------------------------------------- */
+    .aurora-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.08), transparent 55%),
+        linear-gradient(180deg, #04070d 0%, #050a14 55%, #04070d 100%);
+    }
+
+    .aurora-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(95px);
+      opacity: 0.42;
+      will-change: transform;
+      pointer-events: none;
+    }
+
+    .aurora-1 {
+      width: min(78vw, 760px);
+      height: min(60vw, 560px);
+      top: -18%;
+      left: -12%;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.48) 0%, rgba(16, 185, 129, 0) 70%);
+      animation: drift-1 22s ease-in-out infinite alternate;
+    }
+
+    .aurora-2 {
+      width: min(82vw, 820px);
+      height: min(62vw, 580px);
+      top: -10%;
+      right: -18%;
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.36) 0%, rgba(34, 211, 238, 0) 72%);
+      animation: drift-2 27s ease-in-out infinite alternate;
+    }
+
+    .aurora-3 {
+      width: min(74vw, 700px);
+      height: min(56vw, 520px);
+      bottom: -20%;
+      left: 18%;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.32) 0%, rgba(99, 102, 241, 0) 72%);
+      animation: drift-3 31s ease-in-out infinite alternate;
+    }
+
+    .aurora-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(ellipse at 50% 45%, transparent 35%, rgba(4, 7, 13, 0.72) 100%);
+    }
+
+    @keyframes drift-1 {
+      0% { transform: translate(0%, 0%) scale(1); }
+      50% { transform: translate(18%, 12%) scale(1.12); }
+      100% { transform: translate(6%, 22%) scale(0.96); }
+    }
+
+    @keyframes drift-2 {
+      0% { transform: translate(0%, 0%) scale(1.04); }
+      50% { transform: translate(-16%, 14%) scale(0.95); }
+      100% { transform: translate(-8%, 26%) scale(1.1); }
+    }
+
+    @keyframes drift-3 {
+      0% { transform: translate(0%, 0%) scale(0.98); }
+      50% { transform: translate(-14%, -12%) scale(1.12); }
+      100% { transform: translate(12%, -8%) scale(1); }
+    }
+
+    /* --------------------------------------------------
+       Layout & Header
+       -------------------------------------------------- */
+    .app-shell {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: clamp(1.75rem, 5vw, 3rem);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .logo {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 5.5vw, 2.75rem);
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: var(--text-primary);
+      line-height: 1.05;
+    }
+
+    .logo span {
+      font-style: italic;
+      color: var(--accent-gold);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.65rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: var(--surface-glass);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.8);
+    }
+
+    /* --------------------------------------------------
+       View States
+       -------------------------------------------------- */
+    .view {
+      width: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .view.active {
+      display: flex;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* --------------------------------------------------
+       View 1: Home / Ready
+       -------------------------------------------------- */
+    .mode-toggle {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.28rem;
+      border-radius: 999px;
+      background: var(--surface-glass);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      margin-bottom: 1.15rem;
+    }
+
+    .mode-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 0.58rem 1.2rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .mode-btn.active {
+      background: var(--accent-gold);
+      color: #14100b;
+      box-shadow: 0 4px 18px var(--accent-gold-glow);
+    }
+
+    .instruction-text {
+      max-width: 440px;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      margin-bottom: clamp(2.25rem, 6vw, 3.5rem);
+    }
+
+    .micro-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 1rem;
+    }
+
+    .micro-label.cyan {
+      color: var(--accent-cyan);
+    }
+
+    .prompt-stage {
+      min-height: 165px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: clamp(2rem, 5vw, 3rem);
+      padding: 0 0.5rem;
+    }
+
+    .headline {
+      font-family: var(--font-serif);
+      font-size: clamp(2.25rem, 7vw, 3.75rem);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      max-width: 660px;
+      transition: opacity 0.15s ease, filter 0.15s ease;
+    }
+
+    .headline.shuffling {
+      opacity: 0.45;
+      filter: blur(2px);
+    }
+
+    .publication-meta {
+      margin-top: 0.9rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.03em;
+    }
+
+    .publication-meta em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--text-primary);
+    }
+
+    .article-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 1.25rem;
+      padding: 0.55rem 1.2rem;
+      border-radius: 999px;
+      border: 1px solid rgba(229, 169, 115, 0.4);
+      background: rgba(229, 169, 115, 0.08);
+      color: var(--accent-gold);
+      font-size: 0.82rem;
+      font-weight: 500;
+      text-decoration: none;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .article-link-btn:hover {
+      background: rgba(229, 169, 115, 0.16);
+      border-color: var(--accent-gold);
+      transform: translateY(-1px);
+    }
+
+    .article-link-btn.cyan-link {
+      border-color: rgba(125, 211, 252, 0.35);
+      background: rgba(125, 211, 252, 0.08);
+      color: var(--accent-cyan);
+      margin-top: 1rem;
+    }
+
+    .article-link-btn.cyan-link:hover {
+      background: rgba(125, 211, 252, 0.15);
+      border-color: var(--accent-cyan);
+    }
+
+    /* Action Buttons Row */
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      width: 100%;
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: none;
+      border-radius: 999px;
+      background: var(--accent-gold);
+      color: #14100b;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 0.88rem 1.85rem;
+      cursor: pointer;
+      box-shadow: 0 8px 28px var(--accent-gold-glow);
+      transition: transform 0.18s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-gold-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 32px rgba(229, 169, 115, 0.38);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .btn-glass {
+      appearance: none;
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      background: var(--surface-glass);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.88rem 1.6rem;
+      cursor: pointer;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.24);
+      transform: translateY(-1px);
+    }
+
+    .btn-icon {
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+
+    .btn-link {
+      appearance: none;
+      border: none;
+      background: none;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+      padding: 0.5rem 0.75rem;
+      transition: color 0.2s ease;
+    }
+
+    .btn-link:hover {
+      color: var(--text-primary);
+    }
+
+    /* --------------------------------------------------
+       Views 2, 3, 4: Timer Rings
+       -------------------------------------------------- */
+    .timer-topic {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      max-width: 520px;
+      line-height: 1.45;
+      margin-bottom: 0.65rem;
+    }
+
+    .ring-wrapper {
+      position: relative;
+      width: clamp(230px, 60vw, 290px);
+      height: clamp(230px, 60vw, 290px);
+      margin: 1.25rem 0 1.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .ring-track {
+      fill: rgba(14, 20, 32, 0.42);
+      stroke: rgba(255, 255, 255, 0.11);
+      stroke-width: 10;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke-width: 10;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.35s linear;
+    }
+
+    .ring-progress.cyan {
+      stroke: var(--accent-cyan);
+      filter: drop-shadow(0 0 10px var(--accent-cyan-glow));
+    }
+
+    .ring-progress.gold {
+      stroke: var(--accent-gold);
+      filter: drop-shadow(0 0 10px var(--accent-gold-glow));
+    }
+
+    .timer-display {
+      position: absolute;
+      font-family: var(--font-serif);
+      font-size: clamp(3.3rem, 11vw, 4.4rem);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    .timer-display.cyan {
+      color: var(--accent-cyan);
+    }
+
+    .timer-display.gold {
+      color: var(--accent-gold);
+    }
+
+    .timer-subtitle {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.5rem;
+    }
+
+    .timer-subnote {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 1.65rem;
+    }
+
+    /* --------------------------------------------------
+       Footer
+       -------------------------------------------------- */
+    .footer {
+      margin-top: 2.5rem;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+
+    .sync-status {
+      display: inline-block;
+      margin-top: 0.35rem;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* --------------------------------------------------
+       Settings Modal (Glassmorphic)
+       -------------------------------------------------- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(4, 7, 13, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      max-height: 92svh;
+      overflow-y: auto;
+      background: var(--surface-glass-strong);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      padding: 1.75rem 1.6rem;
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-title {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+    }
+
+    .modal-desc {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.6rem;
+    }
+
+    .setting-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .setting-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.65rem;
+    }
+
+    .setting-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+    }
+
+    .setting-value {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: var(--text-primary);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+      cursor: pointer;
+      box-shadow: 0 0 12px var(--accent-gold-glow);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border: none;
+      border-radius: 50%;
+      background: var(--accent-gold);
+      cursor: pointer;
+      box-shadow: 0 0 12px var(--accent-gold-glow);
+    }
+
+    .range-labels {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 0.45rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 0;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      border-top: 1px solid var(--border-faint);
+    }
+
+    .toggle-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent-gold);
+      cursor: pointer;
+    }
+
+    .csv-box {
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border-faint);
+      margin-bottom: 1.5rem;
+    }
+
+    .csv-input-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.55rem;
+    }
+
+    .csv-input {
+      flex: 1;
+      min-width: 0;
+      padding: 0.65rem 0.85rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(4, 7, 13, 0.6);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      outline: none;
+    }
+
+    .csv-input:focus {
+      border-color: var(--accent-gold);
+    }
+
+    .csv-note {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 0.4rem;
+      line-height: 1.4;
+    }
+
+    .modal-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .modal-saved-hint {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 480px) {
+      .action-row .btn-primary,
+      .action-row .btn-glass:not(.btn-icon) {
+        flex: 1 1 auto;
+      }
+      .csv-input-row {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated Aurora Borealis Background -->
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="aurora-blob aurora-1"></div>
+    <div class="aurora-blob aurora-2"></div>
+    <div class="aurora-blob aurora-3"></div>
+  </div>
+  <div class="aurora-vignette" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <!-- Header -->
+    <header class="header">
+      <h1 class="logo">Stack <span>&amp;</span> Speak</h1>
+      <div class="badge">
+        <span class="badge-dot" aria-hidden="true"></span>
+        Curated Substack Prompts
+      </div>
+    </header>
+
+    <!-- VIEW 1: HOME / READY -->
+    <section id="view-ready" class="view active" aria-label="Prompt Spinner">
+      <div class="mode-toggle" role="tablist" aria-label="Prompt Mode">
+        <button id="mode-cuff" class="mode-btn" role="tab" aria-selected="false">
+          Off the cuff
+        </button>
+        <button id="mode-substack" class="mode-btn active" role="tab" aria-selected="true">
+          Substack Essay
+        </button>
+      </div>
+
+      <p id="mode-instruction" class="instruction-text">
+        Spin a free Substack essay, read it deeply, then start the speech timer whenever you're ready.
+      </p>
+
+      <div class="micro-label">READY</div>
+
+      <div class="prompt-stage">
+        <h2 id="prompt-headline" class="headline">India has an ideology problem</h2>
+        <div id="prompt-publication" class="publication-meta">from <em>thelawfulman</em></div>
+        <a
+          id="open-article-btn"
+          class="article-link-btn"
+          href="https://thelawfulman.substack.com/p/india-has-an-ideology-problem"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Open Article &#8599;
+        </a>
+      </div>
+
+      <div class="action-row">
+        <button id="btn-spin" class="btn-primary">Spin</button>
+        <button id="btn-start-research" class="btn-glass">Start 10 min research</button>
+        <button id="btn-start-speech-direct" class="btn-glass" style="display: none;">Start 2 min speech</button>
+        <button id="btn-open-settings" class="btn-glass btn-icon" aria-label="Open Settings" title="Settings">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 2: RESEARCHING -->
+    <section id="view-research" class="view" aria-label="Research Timer">
+      <div id="research-topic" class="timer-topic"></div>
+      <div class="micro-label cyan">RESEARCHING</div>
+
+      <div class="ring-wrapper">
+        <svg class="ring-svg" viewBox="0 0 260 260" aria-hidden="true">
+          <circle class="ring-track" cx="130" cy="130" r="112"></circle>
+          <circle id="research-ring" class="ring-progress cyan" cx="130" cy="130" r="112"></circle>
+        </svg>
+        <div id="research-timer" class="timer-display cyan">10:00</div>
+      </div>
+
+      <p class="timer-subtitle">Research.</p>
+      <a
+        id="research-article-link"
+        class="article-link-btn cyan-link"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        style="margin-bottom: 1.5rem;"
+      >
+        Open Article &#8599;
+      </a>
+
+      <div class="action-row">
+        <button id="btn-done-research" class="btn-primary">Done researching</button>
+        <button class="btn-link js-close-timer">Close</button>
+      </div>
+    </section>
+
+    <!-- VIEW 3: RESEARCH DONE TRANSITION -->
+    <section id="view-transition" class="view" aria-label="Ready to Speak">
+      <div id="transition-topic" class="timer-topic"></div>
+
+      <div class="ring-wrapper">
+        <svg class="ring-svg" viewBox="0 0 260 260" aria-hidden="true">
+          <circle class="ring-track" cx="130" cy="130" r="112"></circle>
+          <circle class="ring-progress gold" cx="130" cy="130" r="112" style="stroke-dasharray: 703.72; stroke-dashoffset: 0;"></circle>
+        </svg>
+        <div id="transition-timer" class="timer-display gold">2:00</div>
+      </div>
+
+      <p class="timer-subtitle">Research done.</p>
+      <p id="transition-subnote" class="timer-subnote">Up next: 2 min to speak.</p>
+
+      <div class="action-row">
+        <button id="btn-ready-speak" class="btn-primary">I'm ready to speak</button>
+        <button class="btn-link js-close-timer">Close</button>
+      </div>
+    </section>
+
+    <!-- VIEW 4: SPEAKING -->
+    <section id="view-speak" class="view" aria-label="Speaking Timer">
+      <div id="speak-topic" class="timer-topic"></div>
+      <div id="speak-label" class="micro-label">SPEAKING</div>
+
+      <div class="ring-wrapper">
+        <svg class="ring-svg" viewBox="0 0 260 260" aria-hidden="true">
+          <circle class="ring-track" cx="130" cy="130" r="112"></circle>
+          <circle id="speak-ring" class="ring-progress gold" cx="130" cy="130" r="112"></circle>
+        </svg>
+        <div id="speak-timer" class="timer-display gold">2:00</div>
+      </div>
+
+      <p id="speak-subtitle" class="timer-subtitle">Speak.</p>
+
+      <div class="action-row" style="margin-top: 1rem;">
+        <button id="btn-pause-resume" class="btn-glass">Pause</button>
+        <button id="btn-spin-next" class="btn-primary" style="display: none;">Spin Next</button>
+        <button class="btn-link js-close-timer">Close</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>Read freely. Think clearly. Speak unscripted.</div>
+    <div id="sync-status" class="sync-status">3 essays loaded</div>
+  </footer>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-card">
+      <h2 id="settings-title" class="modal-title">Settings</h2>
+      <p class="modal-desc">Timer lengths in whole minutes.</p>
+
+      <div class="setting-group">
+        <div class="setting-header">
+          <span class="setting-label">Speech</span>
+          <span id="speech-slider-val" class="setting-value">2 min</span>
+        </div>
+        <input id="speech-slider" type="range" min="1" max="10" step="1" value="2" />
+        <div class="range-labels">
+          <span>1 min</span>
+          <span>10 min</span>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-header">
+          <span class="setting-label">Research</span>
+          <span id="research-slider-val" class="setting-value">10 min</span>
+        </div>
+        <input id="research-slider" type="range" min="1" max="60" step="1" value="10" />
+        <div class="range-labels">
+          <span>1 min</span>
+          <span>60 min</span>
+        </div>
+      </div>
+
+      <label class="toggle-row">
+        <input id="toggle-stopwatch" type="checkbox" />
+        <span>Stopwatch mode (count up while speaking)</span>
+      </label>
+
+      <label class="toggle-row">
+        <input id="toggle-mute" type="checkbox" />
+        <span>Mute sound effects</span>
+      </label>
+
+      <div class="csv-box">
+        <span class="setting-label">Live Google Sheet CSV URL</span>
+        <div class="csv-input-row">
+          <input
+            id="csv-url-input"
+            class="csv-input"
+            type="url"
+            placeholder="https://docs.google.com/.../pub?output=csv"
+          />
+          <button id="btn-save-csv" class="btn-glass" style="padding: 0.65rem 1rem; font-size: 0.8rem;">
+            Save &amp; Sync
+          </button>
+        </div>
+        <p class="csv-note">
+          Paste your published CSV link (columns: title, publication, url) to update articles anytime without editing code.
+        </p>
+      </div>
+
+      <div class="modal-footer">
+        <div class="modal-saved-hint">Saved for next time.</div>
+        <button id="btn-close-settings" class="btn-primary" style="width: 100%;">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ==========================================================
+     * LIVE GOOGLE SHEET CSV CONFIGURATION
+     * Paste your published Google Sheet CSV URL between the quotes.
+     * Expected CSV columns: title, publication, url
+     * ==========================================================
+     */
+    const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRg_Mtk7e5fSmHHx4SgNLOdHsZVXci3y5J0aaxK-Ya-oMngUGdknoXsjqGm0E2v9erXS8SF06CVwZux/pub?output=csv";
+
+    // Default free, open-access Substack essays (fallback & initial load)
+    const DEFAULT_SUBSTACK_ESSAYS = [
+      {
+        title: "India has an ideology problem",
+        publication: "thelawfulman",
+        url: "https://thelawfulman.substack.com/p/india-has-an-ideology-problem"
+      },
+      {
+        title: "The Leftist Boyfriend Is Hot. (But Has He Read Ambedkar?)",
+        publication: "adiosvadios",
+        url: "https://adiosvadios.substack.com/p/the-leftist-boyfriend-is-hot-but"
+      },
+      {
+        title: "So many Anne Franks with no diaries",
+        publication: "theebookclubx",
+        url: "https://theebookclubx.substack.com/p/so-many-anne-franks-with-no-diaries"
+      }
+    ];
+
+    // Off-the-cuff editorial prompts
+    const OFF_THE_CUFF_PROMPTS = [
+      { title: "The focusing illusion" },
+      { title: "Tit-for-tat and why nice strategies win" },
+      { title: "Why we romanticize the past" },
+      { title: "The paradox of choice" },
+      { title: "Goodhart's Law in everyday life" },
+      { title: "Schelling points and silent coordination" },
+      { title: "The map is not the territory" },
+      { title: "Why boredom sparks creativity" }
+    ];
+
+    const STORAGE_KEY = "stack_and_speak_settings_v1";
+    const RING_CIRCUMFERENCE = 2 * Math.PI * 112; // ~703.72
+
+    // App State
+    let settings = {
+      speechMinutes: 2,
+      researchMinutes: 10,
+      stopwatchMode: false,
+      muted: false,
+      csvUrl: ""
+    };
+
+    let substackEssays = [...DEFAULT_SUBSTACK_ESSAYS];
+    let currentMode = "substack"; // "substack" | "cuff"
+    let currentIndex = 0;
+    let timerInterval = null;
+    let isPaused = false;
+    let remainingSeconds = 0;
+    let totalSeconds = 0;
+    let elapsedSeconds = 0;
+    let isShuffling = false;
+
+    // DOM Elements
+    const views = {
+      ready: document.getElementById("view-ready"),
+      research: document.getElementById("view-research"),
+      transition: document.getElementById("view-transition"),
+      speak: document.getElementById("view-speak")
+    };
+
+    const modeCuffBtn = document.getElementById("mode-cuff");
+    const modeSubstackBtn = document.getElementById("mode-substack");
+    const modeInstruction = document.getElementById("mode-instruction");
+    const promptHeadline = document.getElementById("prompt-headline");
+    const promptPublication = document.getElementById("prompt-publication");
+    const openArticleBtn = document.getElementById("open-article-btn");
+    const btnSpin = document.getElementById("btn-spin");
+    const btnStartResearch = document.getElementById("btn-start-research");
+    const btnStartSpeechDirect = document.getElementById("btn-start-speech-direct");
+    const btnOpenSettings = document.getElementById("btn-open-settings");
+
+    const researchTopic = document.getElementById("research-topic");
+    const researchRing = document.getElementById("research-ring");
+    const researchTimer = document.getElementById("research-timer");
+    const researchArticleLink = document.getElementById("research-article-link");
+    const btnDoneResearch = document.getElementById("btn-done-research");
+
+    const transitionTopic = document.getElementById("transition-topic");
+    const transitionTimer = document.getElementById("transition-timer");
+    const transitionSubnote = document.getElementById("transition-subnote");
+    const btnReadySpeak = document.getElementById("btn-ready-speak");
+
+    const speakTopic = document.getElementById("speak-topic");
+    const speakLabel = document.getElementById("speak-label");
+    const speakRing = document.getElementById("speak-ring");
+    const speakTimer = document.getElementById("speak-timer");
+    const speakSubtitle = document.getElementById("speak-subtitle");
+    const btnPauseResume = document.getElementById("btn-pause-resume");
+    const btnSpinNext = document.getElementById("btn-spin-next");
+
+    const syncStatus = document.getElementById("sync-status");
+
+    // Settings Modal Elements
+    const settingsModal = document.getElementById("settings-modal");
+    const speechSlider = document.getElementById("speech-slider");
+    const speechSliderVal = document.getElementById("speech-slider-val");
+    const researchSlider = document.getElementById("research-slider");
+    const researchSliderVal = document.getElementById("research-slider-val");
+    const toggleStopwatch = document.getElementById("toggle-stopwatch");
+    const toggleMute = document.getElementById("toggle-mute");
+    const csvUrlInput = document.getElementById("csv-url-input");
+    const btnSaveCsv = document.getElementById("btn-save-csv");
+    const btnCloseSettings = document.getElementById("btn-close-settings");
+
+    // Initialize SVG Ring Stroke
+    researchRing.style.strokeDasharray = RING_CIRCUMFERENCE;
+    speakRing.style.strokeDasharray = RING_CIRCUMFERENCE;
+
+    /* --------------------------------------------------
+       Utility Functions
+       -------------------------------------------------- */
+    function formatTime(secs) {
+      const safe = Math.max(0, Math.floor(secs));
+      const m = Math.floor(safe / 60);
+      const s = safe % 60;
+      return `${m}:${String(s).padStart(2, "0")}`;
+    }
+
+    function getActiveList() {
+      return currentMode === "substack" ? substackEssays : OFF_THE_CUFF_PROMPTS;
+    }
+
+    function getCurrentItem() {
+      const list = getActiveList();
+      if (!list.length) return { title: "No essays found" };
+      return list[currentIndex % list.length];
+    }
+
+    function showView(name) {
+      Object.values(views).forEach((el) => el.classList.remove("active"));
+      views[name].classList.add("active");
+    }
+
+    function clearTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      isPaused = false;
+    }
+
+    /* --------------------------------------------------
+       Web Audio API Gentle Completion Chime
+       -------------------------------------------------- */
+    function playChime() {
+      if (settings.muted) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+
+        const notes = [523.25, 659.25, 783.99]; // C5 - E5 - G5 soft chord
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + i * 0.14);
+
+          gain.gain.setValueAtTime(0.0001, now + i * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.08, now + i * 0.14 + 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.14 + 1.8);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.14);
+          osc.stop(now + i * 0.14 + 1.85);
+        });
+      } catch (err) {
+        // Ignore audio errors if blocked by browser autoplay policy
+      }
+    }
+
+    /* --------------------------------------------------
+       Settings Persistence
+       -------------------------------------------------- */
+    function loadSettings() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          settings = { ...settings, ...JSON.parse(saved) };
+        }
+      } catch (err) {
+        // Fallback to defaults
+      }
+      speechSlider.value = settings.speechMinutes;
+      researchSlider.value = settings.researchMinutes;
+      toggleStopwatch.checked = Boolean(settings.stopwatchMode);
+      toggleMute.checked = Boolean(settings.muted);
+      csvUrlInput.value = settings.csvUrl || "";
+      updateSettingLabels();
+    }
+
+    function saveSettings() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+      } catch (err) {
+        // Ignore storage errors
+      }
+      updateSettingLabels();
+    }
+
+    function updateSettingLabels() {
+      speechSliderVal.textContent = `${settings.speechMinutes} min`;
+      researchSliderVal.textContent = `${settings.researchMinutes} min`;
+      btnStartResearch.textContent = `Start ${settings.researchMinutes} min research`;
+      btnStartSpeechDirect.textContent = settings.stopwatchMode
+        ? "Start stopwatch"
+        : `Start ${settings.speechMinutes} min speech`;
+    }
+
+    /* --------------------------------------------------
+       Robust CSV Parser (handles quoted commas)
+       -------------------------------------------------- */
+    function parseCSV(text) {
+      const rows = [];
+      let currentRow = [];
+      let currentField = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const char = text[i];
+        const nextChar = text[i + 1];
+
+        if (char === '"') {
+          if (inQuotes && nextChar === '"') {
+            currentField += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (char === "," && !inQuotes) {
+          currentRow.push(currentField.trim());
+          currentField = "";
+        } else if ((char === "\n" || char === "\r") && !inQuotes) {
+          if (char === "\r" && nextChar === "\n") i++;
+          currentRow.push(currentField.trim());
+          if (currentRow.some((cell) => cell.length > 0)) {
+            rows.push(currentRow);
+          }
+          currentRow = [];
+          currentField = "";
+        } else {
+          currentField += char;
+        }
+      }
+
+      if (currentField.length > 0 || currentRow.length > 0) {
+        currentRow.push(currentField.trim());
+        if (currentRow.some((cell) => cell.length > 0)) {
+          rows.push(currentRow);
+        }
+      }
+
+      return rows;
+    }
+
+    async function loadGoogleSheetEssays(customUrl) {
+      const url = (customUrl || settings.csvUrl || GOOGLE_SHEET_CSV_URL || "").trim();
+      if (!url) {
+        substackEssays = [...DEFAULT_SUBSTACK_ESSAYS];
+        syncStatus.textContent = `${substackEssays.length} essays loaded`;
+        return;
+      }
+
+      syncStatus.textContent = "Syncing essays from Google Sheet...";
+      try {
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) throw new Error("Network response was not ok");
+        const csvText = await res.text();
+        const rows = parseCSV(csvText);
+
+        if (rows.length < 2) throw new Error("CSV has no data rows");
+
+        const headers = rows[0].map((h) => h.toLowerCase().trim());
+        const titleIdx = headers.indexOf("title");
+        const pubIdx = headers.indexOf("publication");
+        const urlIdx = headers.indexOf("url");
+
+        const parsed = [];
+        for (let i = 1; i < rows.length; i++) {
+          const r = rows[i];
+          const title = r[titleIdx >= 0 ? titleIdx : 0];
+          const publication = r[pubIdx >= 0 ? pubIdx : 1] || "Substack";
+          const essayUrl = r[urlIdx >= 0 ? urlIdx : 2] || "";
+          if (title && essayUrl) {
+            parsed.push({ title, publication, url: essayUrl });
+          }
+        }
+
+        if (parsed.length > 0) {
+          substackEssays = parsed;
+          currentIndex = 0;
+          renderReadyView();
+          syncStatus.textContent = `Synced ${parsed.length} essays from Google Sheet`;
+        } else {
+          throw new Error("No valid rows found");
+        }
+      } catch (err) {
+        substackEssays = [...DEFAULT_SUBSTACK_ESSAYS];
+        syncStatus.textContent = `Using ${substackEssays.length} built-in essays (sheet sync failed)`;
+      }
+    }
+
+    /* --------------------------------------------------
+       Render Ready View
+       -------------------------------------------------- */
+    function renderReadyView() {
+      const item = getCurrentItem();
+      promptHeadline.textContent = item.title;
+
+      if (currentMode === "substack") {
+        modeSubstackBtn.classList.add("active");
+        modeSubstackBtn.setAttribute("aria-selected", "true");
+        modeCuffBtn.classList.remove("active");
+        modeCuffBtn.setAttribute("aria-selected", "false");
+
+        modeInstruction.textContent =
+          "Spin a free Substack essay, read it deeply, then start the speech timer whenever you're ready.";
+        promptPublication.style.display = "block";
+        promptPublication.innerHTML = `from <em>${escapeHtml(item.publication || "Substack")}</em>`;
+        openArticleBtn.style.display = item.url ? "inline-flex" : "none";
+        openArticleBtn.href = item.url || "#";
+        btnStartResearch.style.display = "inline-flex";
+        btnStartSpeechDirect.style.display = "none";
+      } else {
+        modeCuffBtn.classList.add("active");
+        modeCuffBtn.setAttribute("aria-selected", "true");
+        modeSubstackBtn.classList.remove("active");
+        modeSubstackBtn.setAttribute("aria-selected", "false");
+
+        modeInstruction.textContent =
+          "Spin a topic, gather your thoughts, and speak off the cuff until the ring completes.";
+        promptPublication.style.display = "none";
+        openArticleBtn.style.display = "none";
+        btnStartResearch.style.display = "inline-flex";
+        btnStartSpeechDirect.style.display = "inline-flex";
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /* --------------------------------------------------
+       Spin Animation
+       -------------------------------------------------- */
+    function spinPrompt() {
+      if (isShuffling) return;
+      const list = getActiveList();
+      if (list.length <= 1) return;
+
+      isShuffling = true;
+      promptHeadline.classList.add("shuffling");
+
+      let nextIndex = Math.floor(Math.random() * list.length);
+      if (nextIndex === currentIndex) {
+        nextIndex = (currentIndex + 1) % list.length;
+      }
+
+      let ticks = 0;
+      const maxTicks = 7;
+      const shuffleInterval = setInterval(() => {
+        const tempItem = list[Math.floor(Math.random() * list.length)];
+        promptHeadline.textContent = tempItem.title;
+        ticks++;
+        if (ticks >= maxTicks) {
+          clearInterval(shuffleInterval);
+          currentIndex = nextIndex;
+          promptHeadline.classList.remove("shuffling");
+          renderReadyView();
+          isShuffling = false;
+        }
+      }, 65);
+    }
+
+    /* --------------------------------------------------
+       Timer Flows
+       -------------------------------------------------- */
+    function startResearch() {
+      clearTimer();
+      const item = getCurrentItem();
+      researchTopic.textContent = item.title;
+      if (currentMode === "substack" && item.url) {
+        researchArticleLink.style.display = "inline-flex";
+        researchArticleLink.href = item.url;
+      } else {
+        researchArticleLink.style.display = "none";
+      }
+
+      totalSeconds = settings.researchMinutes * 60;
+      remainingSeconds = totalSeconds;
+      researchTimer.textContent = formatTime(remainingSeconds);
+      researchRing.style.strokeDashoffset = 0;
+
+      showView("research");
+
+      timerInterval = setInterval(() => {
+        remainingSeconds--;
+        researchTimer.textContent = formatTime(remainingSeconds);
+        const progress = 1 - remainingSeconds / totalSeconds;
+        researchRing.style.strokeDashoffset = progress * RING_CIRCUMFERENCE;
+
+        if (remainingSeconds <= 0) {
+          clearTimer();
+          playChime();
+          openTransitionView();
+        }
+      }, 1000);
+    }
+
+    function openTransitionView() {
+      clearTimer();
+      const item = getCurrentItem();
+      transitionTopic.textContent = item.title;
+      if (settings.stopwatchMode) {
+        transitionTimer.textContent = "0:00";
+        transitionSubnote.textContent = "Up next: Stopwatch mode (count up while speaking).";
+      } else {
+        transitionTimer.textContent = formatTime(settings.speechMinutes * 60);
+        transitionSubnote.textContent = `Up next: ${settings.speechMinutes} min to speak.`;
+      }
+      showView("transition");
+    }
+
+    function startSpeaking() {
+      clearTimer();
+      const item = getCurrentItem();
+      speakTopic.textContent = item.title;
+      speakLabel.textContent = settings.stopwatchMode ? "STOPWATCH" : "SPEAKING";
+      speakSubtitle.textContent = "Speak.";
+      btnPauseResume.style.display = "inline-flex";
+      btnPauseResume.textContent = "Pause";
+      btnSpinNext.style.display = "none";
+
+      if (settings.stopwatchMode) {
+        elapsedSeconds = 0;
+        speakTimer.textContent = "0:00";
+        speakRing.style.strokeDashoffset = 0;
+      } else {
+        totalSeconds = settings.speechMinutes * 60;
+        remainingSeconds = totalSeconds;
+        speakTimer.textContent = formatTime(remainingSeconds);
+        speakRing.style.strokeDashoffset = 0;
+      }
+
+      showView("speak");
+      runSpeakingTick();
+    }
+
+    function runSpeakingTick() {
+      timerInterval = setInterval(() => {
+        if (isPaused) return;
+
+        if (settings.stopwatchMode) {
+          elapsedSeconds++;
+          speakTimer.textContent = formatTime(elapsedSeconds);
+          // Smoothly loop the ring every 60 seconds in stopwatch mode
+          const ringProgress = (elapsedSeconds % 60) / 60;
+          speakRing.style.strokeDashoffset = ringProgress * RING_CIRCUMFERENCE;
+        } else {
+          remainingSeconds--;
+          speakTimer.textContent = formatTime(remainingSeconds);
+          const progress = 1 - remainingSeconds / totalSeconds;
+          speakRing.style.strokeDashoffset = progress * RING_CIRCUMFERENCE;
+
+          if (remainingSeconds <= 0) {
+            clearTimer();
+            playChime();
+            speakLabel.textContent = "COMPLETE";
+            speakSubtitle.textContent = "Well spoken.";
+            btnPauseResume.style.display = "none";
+            btnSpinNext.style.display = "inline-flex";
+          }
+        }
+      }, 1000);
+    }
+
+    /* --------------------------------------------------
+       Event Listeners
+       -------------------------------------------------- */
+    modeSubstackBtn.addEventListener("click", () => {
+      currentMode = "substack";
+      currentIndex = 0;
+      renderReadyView();
+    });
+
+    modeCuffBtn.addEventListener("click", () => {
+      currentMode = "cuff";
+      currentIndex = 0;
+      renderReadyView();
+    });
+
+    btnSpin.addEventListener("click", spinPrompt);
+    btnStartResearch.addEventListener("click", startResearch);
+    btnStartSpeechDirect.addEventListener("click", startSpeaking);
+    btnDoneResearch.addEventListener("click", openTransitionView);
+    btnReadySpeak.addEventListener("click", startSpeaking);
+
+    btnPauseResume.addEventListener("click", () => {
+      isPaused = !isPaused;
+      btnPauseResume.textContent = isPaused ? "Resume" : "Pause";
+      speakSubtitle.textContent = isPaused ? "Paused." : "Speak.";
+    });
+
+    btnSpinNext.addEventListener("click", () => {
+      clearTimer();
+      showView("ready");
+      spinPrompt();
+    });
+
+    document.querySelectorAll(".js-close-timer").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        clearTimer();
+        showView("ready");
+      });
+    });
+
+    // Settings Modal
+    btnOpenSettings.addEventListener("click", () => {
+      settingsModal.classList.add("open");
+    });
+
+    btnCloseSettings.addEventListener("click", () => {
+      settingsModal.classList.remove("open");
+    });
+
+    settingsModal.addEventListener("click", (e) => {
+      if (e.target === settingsModal) {
+        settingsModal.classList.remove("open");
+      }
+    });
+
+    speechSlider.addEventListener("input", (e) => {
+      settings.speechMinutes = Number(e.target.value);
+      saveSettings();
+    });
+
+    researchSlider.addEventListener("input", (e) => {
+      settings.researchMinutes = Number(e.target.value);
+      saveSettings();
+    });
+
+    toggleStopwatch.addEventListener("change", (e) => {
+      settings.stopwatchMode = e.target.checked;
+      saveSettings();
+    });
+
+    toggleMute.addEventListener("change", (e) => {
+      settings.muted = e.target.checked;
+      saveSettings();
+    });
+
+    btnSaveCsv.addEventListener("click", () => {
+      settings.csvUrl = csvUrlInput.value.trim();
+      saveSettings();
+      loadGoogleSheetEssays(settings.csvUrl);
+    });
+
+    // Initialize App
+    loadSettings();
+    renderReadyView();
+    loadGoogleSheetEssays();
+  </script>
+</body>
+</html>
