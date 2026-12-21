@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
- <title>Stack Out Loud — Curated Substack Prompts</title>
+  <title>Stack Out Loud — Curated Substack Prompts</title>
   <link
     rel="icon"
     type="image/svg+xml"
@@ -183,6 +183,7 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
+      isolation: isolate;
     }
 
     @keyframes fadeUp {
@@ -252,6 +253,12 @@
       color: var(--accent-teal);
       margin-bottom: 0.75rem;
       text-shadow: 0 2px 12px rgba(2, 8, 23, 0.85);
+      transition: letter-spacing 0.2s ease, opacity 0.2s ease;
+    }
+
+    .micro-label.drawing {
+      letter-spacing: 0.24em;
+      opacity: 0.9;
     }
 
     .micro-label.cyan {
@@ -259,32 +266,43 @@
     }
 
     .prompt-stage {
-      height: 235px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
+      height: 245px;
+      width: 100%;
+      display: grid;
+      grid-template-rows: minmax(5.4rem, auto) auto auto;
+      align-content: center;
+      justify-items: center;
       gap: 0.55rem;
+      overflow: hidden;
     }
 
     .headline {
       font-family: var(--font-serif);
-      font-size: clamp(1.65rem, 2.9vw, 2.35rem);
+      font-size: clamp(1.6rem, 2.7vw, 2.25rem);
       font-weight: 500;
       line-height: 1.15;
       letter-spacing: -0.015em;
       color: var(--text-primary);
       max-width: 640px;
+      min-height: 5.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       text-shadow: 0 3px 26px rgba(2, 8, 23, 0.85);
-      transition: opacity 0.14s ease;
+      transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
       transform: translateZ(0);
       backface-visibility: hidden;
     }
 
     .headline.shuffling {
       transition: none;
-      opacity: 0.72;
+      opacity: 0.82;
+      transform: translateY(0);
+    }
+
+    .headline.landed {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .publication-meta {
@@ -307,17 +325,17 @@
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      margin-top: 0.25rem;
+      margin-top: 0.2rem;
       padding: 0.56rem 1.25rem;
       border-radius: 999px;
       border: 1px solid rgba(45, 212, 191, 0.55);
-      background: rgba(4, 15, 32, 0.55);
+      background: rgba(4, 15, 32, 0.78);
       color: var(--accent-teal-hover);
       font-size: 0.84rem;
       font-weight: 500;
       text-decoration: none;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
       transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
     }
 
@@ -361,7 +379,7 @@
       padding: 0.86rem 1.85rem;
       cursor: pointer;
       box-shadow: 0 8px 28px var(--accent-teal-glow);
-      transition: transform 0.18s ease, background 0.2s ease, box-shadow 0.2s ease;
+      transition: background 0.15s ease, transform 0.15s ease;
     }
 
     .btn-primary:hover {
@@ -372,6 +390,13 @@
 
     .btn-primary:active {
       transform: translateY(0) scale(0.98);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
     }
 
     .btn-glass {
@@ -524,13 +549,6 @@
       text-align: center;
       letter-spacing: 0.02em;
       text-shadow: 0 2px 12px rgba(2, 8, 23, 0.9);
-    }
-
-    .sync-status {
-      display: inline-block;
-      margin-top: 0.3rem;
-      font-size: 0.72rem;
-      color: var(--text-muted);
     }
 
     /* Settings Modal */
@@ -734,28 +752,28 @@
       }
     }
 
-   @media (max-width: 480px) {
-  .top-bar {
-    justify-content: center;
-  }
+    @media (max-width: 480px) {
+      .top-bar {
+        justify-content: center;
+      }
 
-  .prompt-stage {
-    height: 255px;
-  }
+      .prompt-stage {
+        height: 255px;
+      }
 
-  .headline {
-    font-size: clamp(1.45rem, 6vw, 2rem);
-  }
+      .headline {
+        font-size: clamp(1.45rem, 6vw, 2rem);
+      }
 
-  .action-row .btn-primary,
-  .action-row .btn-glass:not(.btn-icon) {
-    flex: 1 1 auto;
-  }
+      .action-row .btn-primary,
+      .action-row .btn-glass:not(.btn-icon) {
+        flex: 1 1 auto;
+      }
 
-  .csv-input-row {
-    flex-direction: column;
-  }
-}
+      .csv-input-row {
+        flex-direction: column;
+      }
+    }
   </style>
 </head>
 <body>
@@ -779,10 +797,10 @@
       <div class="ready-grid">
         <header class="brand-column">
           <h1 class="logo">
-  <span>Stack</span>
-  <span class="amp">Out</span>
-  <span>Loud</span>
-</h1>
+            <span>Stack</span>
+            <span class="amp">Out</span>
+            <span>Loud</span>
+          </h1>
         </header>
 
         <div class="stage-column">
@@ -907,7 +925,7 @@
     </section>
   </main>
 
-<footer class="footer">
+  <footer class="footer">
     <div>Read freely. Think clearly. Speak unscripted.</div>
   </footer>
 
@@ -1081,6 +1099,7 @@
     const modeCuffBtn = document.getElementById("mode-cuff");
     const modeSubstackBtn = document.getElementById("mode-substack");
     const modeInstruction = document.getElementById("mode-instruction");
+    const microLabel = document.querySelector("#view-ready .micro-label");
     const promptHeadline = document.getElementById("prompt-headline");
     const promptPublication = document.getElementById("prompt-publication");
     const openArticleBtn = document.getElementById("open-article-btn");
@@ -1107,7 +1126,6 @@
     const speakSubtitle = document.getElementById("speak-subtitle");
     const btnPauseResume = document.getElementById("btn-pause-resume");
     const btnSpinNext = document.getElementById("btn-spin-next");
-
 
     const settingsModal = document.getElementById("settings-modal");
     const speechSlider = document.getElementById("speech-slider");
@@ -1258,6 +1276,7 @@
       const url = (customUrl || settings.csvUrl || GOOGLE_SHEET_CSV_URL || "").trim();
       if (!url) {
         substackEssays = [...DEFAULT_SUBSTACK_ESSAYS];
+        return;
       }
 
       try {
@@ -1278,7 +1297,8 @@
           const r = rows[i];
           const title = r[titleIdx >= 0 ? titleIdx : 0];
           const publication = r[pubIdx >= 0 ? pubIdx : 1] || "Substack";
-          const essayUrl = r[urlIdx >= 0 ? urlIdx : 2] || "";
+          const rawUrl = r[urlIdx >= 0 ? urlIdx : 2] || "";
+          const essayUrl = rawUrl.trim().replace(/^["']|["']$/g, "");
           if (title && essayUrl) {
             parsed.push({ title, publication, url: essayUrl });
           }
@@ -1300,6 +1320,15 @@
       const item = getCurrentItem();
       promptHeadline.textContent = item.title;
 
+      if (microLabel) {
+        microLabel.textContent = "READY";
+        microLabel.classList.remove("drawing");
+      }
+      if (!isShuffling) {
+        btnSpin.disabled = false;
+        btnSpin.textContent = "Spin";
+      }
+
       if (currentMode === "substack") {
         modeSubstackBtn.classList.add("active");
         modeSubstackBtn.setAttribute("aria-selected", "true");
@@ -1309,8 +1338,10 @@
         modeInstruction.textContent =
           "Spin a free Substack essay, read it deeply, then start the speech timer whenever you're ready.";
         promptPublication.style.display = "block";
+        promptPublication.style.visibility = "visible";
         promptPublication.innerHTML = `from <em>${escapeHtml(item.publication || "Substack")}</em>`;
         openArticleBtn.style.display = item.url ? "inline-flex" : "none";
+        openArticleBtn.style.visibility = "visible";
         openArticleBtn.href = item.url || "#";
         btnStartResearch.style.display = "inline-flex";
         btnStartSpeechDirect.style.display = "none";
@@ -1343,6 +1374,17 @@
       if (list.length <= 1) return;
 
       isShuffling = true;
+      btnSpin.disabled = true;
+      btnSpin.textContent = "Spinning...";
+
+      if (microLabel) {
+        microLabel.textContent = "DRAWING...";
+        microLabel.classList.add("drawing");
+      }
+
+      promptPublication.style.visibility = "hidden";
+      openArticleBtn.style.visibility = "hidden";
+      promptHeadline.classList.remove("landed");
       promptHeadline.classList.add("shuffling");
 
       let nextIndex = Math.floor(Math.random() * list.length);
@@ -1350,20 +1392,56 @@
         nextIndex = (currentIndex + 1) % list.length;
       }
 
-      let ticks = 0;
-      const maxTicks = 7;
-      const shuffleInterval = setInterval(() => {
-        const tempItem = list[Math.floor(Math.random() * list.length)];
-        promptHeadline.textContent = tempItem.title;
-        ticks++;
-        if (ticks >= maxTicks) {
-          clearInterval(shuffleInterval);
+      // Decelerating schedule (~3.4s total)
+      const delays = [
+        90, 95, 105, 115, 130, 150, 175, 205,
+        240, 285, 340, 410, 500, 620
+      ];
+
+      let step = 0;
+      let lastShown = currentIndex;
+
+      function tick() {
+        if (step < delays.length) {
+          let candidate = Math.floor(Math.random() * list.length);
+          if (candidate === lastShown) {
+            candidate = (candidate + 1) % list.length;
+          }
+          lastShown = candidate;
+          promptHeadline.textContent = list[candidate].title;
+          step++;
+          setTimeout(tick, delays[step - 1]);
+        } else {
           currentIndex = nextIndex;
-          promptHeadline.classList.remove("shuffling");
           renderReadyView();
+
+          promptHeadline.classList.remove("shuffling");
+          promptHeadline.style.opacity = "0";
+          promptHeadline.style.transform = "translateY(8px)";
+
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              promptHeadline.classList.add("landed");
+              promptHeadline.style.opacity = "";
+              promptHeadline.style.transform = "";
+            });
+          });
+
+          if (microLabel) {
+            microLabel.textContent = "YOUR TOPIC";
+            microLabel.classList.remove("drawing");
+          }
+
+          promptPublication.style.visibility = "visible";
+          openArticleBtn.style.visibility = "visible";
+
+          btnSpin.disabled = false;
+          btnSpin.textContent = "Spin again";
           isShuffling = false;
         }
-      }, 65);
+      }
+
+      tick();
     }
 
     function startResearch() {
