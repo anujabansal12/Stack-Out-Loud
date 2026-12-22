@@ -1081,6 +1081,23 @@
     let totalSeconds = 0;
     let elapsedSeconds = 0;
     let isShuffling = false;
+    let shuffledBag = [];
+
+function getNextUnseenIndex(listLength) {
+  if (shuffledBag.length === 0) {
+    shuffledBag = Array.from({ length: listLength }, (_, i) => i);
+    // Fisher-Yates shuffle
+    for (let i = shuffledBag.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffledBag[i], shuffledBag[j]] = [shuffledBag[j], shuffledBag[i]];
+    }
+    // Avoid repeating the essay you just saw when the deck reshuffles
+    if (shuffledBag.length > 1 && shuffledBag[shuffledBag.length - 1] === currentIndex) {
+      [shuffledBag[0], shuffledBag[shuffledBag.length - 1]] = [shuffledBag[shuffledBag.length - 1], shuffledBag[0]];
+    }
+  }
+  return shuffledBag.pop();
+}
 
     const views = {
       ready: document.getElementById("view-ready"),
@@ -1414,10 +1431,7 @@
       promptHeadline.classList.remove("landed");
       promptHeadline.classList.add("shuffling");
 
-      let nextIndex = Math.floor(Math.random() * list.length);
-      if (nextIndex === currentIndex) {
-        nextIndex = (currentIndex + 1) % list.length;
-      }
+     let nextIndex = getNextUnseenIndex(list.length);
 
       // Decelerating schedule (~3.4s total)
       const delays = [
@@ -1574,12 +1588,14 @@
     modeSubstackBtn.addEventListener("click", () => {
       currentMode = "substack";
       currentIndex = 0;
+      shuffledBag = [];
       renderReadyView();
     });
 
     modeCuffBtn.addEventListener("click", () => {
       currentMode = "cuff";
       currentIndex = 0;
+      shuffledBag = [];
       renderReadyView();
     });
 
